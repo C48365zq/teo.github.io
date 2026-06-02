@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teo — Mi espacio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f2ec;
+      --ink: #1a1a18;
+      --muted: #7a7a72;
+      --sport: #2d6a4f;
+      --sport-light: #d8f3dc;
+      --study: #1d3557;
+      --study-light: #dce8f5;
+      --accent: #e76f51;
+      --card: #ffffff;
+      --border: #e0ddd5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(245,242,236,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 8rem 2.5rem 4rem;
+      max-width: 900px; margin: 0 auto;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; border-radius: 2px;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 900; line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero p {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 480px; line-height: 1.7;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+    }
+    .btn {
+      display: inline-block; text-decoration: none;
+      padding: 0.75rem 1.75rem; border-radius: 4px;
+      font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+
+    .hero-decoration {
+      position: absolute; right: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sport-light) 0%, transparent 70%);
+      pointer-events: none;
+      opacity: 0; animation: fadeIn 1.2s 0.8s forwards;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 2.5rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+    .section-divider {
+      width: 48px; height: 3px;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    /* DEPORTE */
+    #deporte .section-divider { background: var(--sport); }
+    #deporte .section-title em { color: var(--sport); font-style: italic; }
+
+    .sport-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-bottom: 3rem;
+    }
+    .sport-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .sport-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .sport-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--sport);
+    }
+    .sport-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .sport-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .sport-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
+    .stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .stat-box {
+      background: var(--sport-light);
+      border-radius: 10px; padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--sport); line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* ESTUDIOS */
+    #estudios { background: transparent; }
+    #estudios .section-divider { background: var(--study); }
+    #estudios .section-title em { color: var(--study); font-style: italic; }
+
+    .progress-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .progress-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .progress-item:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.07); }
+    .progress-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 1rem;
+    }
+    .progress-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem;
+    }
+    .progress-info span { font-size: 0.82rem; color: var(--muted); }
+    .badge {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem; border-radius: 20px;
+      white-space: nowrap;
+    }
+    .badge-active { background: var(--study-light); color: var(--study); }
+    .badge-done { background: #e8f5e9; color: #2e7d32; }
+    .badge-next { background: #fff3e0; color: #e65100; }
+    .progress-bar-wrap {
+      background: var(--border); border-radius: 4px;
+      height: 6px; overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--study), #457b9d);
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .progress-pct { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; text-align: right; }
+
+    /* ABOUT */
+    #sobre {
+      border-top: 1px solid var(--border);
+    }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .tag {
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 0.8rem; padding: 0.3rem 0.8rem;
+      border-radius: 20px; color: var(--ink);
+    }
+    .about-visual {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .about-quote {
+      background: var(--ink); color: #fff;
+      border-radius: 12px; padding: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-style: italic; line-height: 1.5;
+    }
+    .about-quote cite {
+      display: block; font-size: 0.8rem;
+      font-style: normal; font-family: 'DM Sans', sans-serif;
+      color: var(--muted); margin-top: 0.8rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      section { padding: 4rem 1.2rem; }
+      .sport-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .hero { padding: 7rem 1.2rem 3rem; }
+      .hero-decoration { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Teo.</a>
+    <ul class="nav-links">
+      <li><a href="#deporte">Deporte</a></li>
+      <li><a href="#estudios">Estudios</a></li>
+      <li><a href="#sobre">Sobre mí</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-tag">Mi espacio personal</span>
+    <h1>Hola,<br>soy <em>Teo.</em></h1>
+    <p>Aquí comparto mi camino en el deporte y los estudios. Cada paso cuenta, cada logro queda.</p>
+    <div class="hero-ctas">
+      <a href="#deporte" class="btn btn-primary">Ver deporte</a>
+      <a href="#estudios" class="btn btn-outline">Ver estudios</a>
+    </div>
+    <div class="hero-decoration"></div>
+  </div>
+
+  <!-- DEPORTE -->
+  <section id="deporte">
+    <p class="section-label reveal">Actividad física</p>
+    <div class="section-divider reveal"></div>
+    <h2 class="section-title reveal">Mi vida <em>deportiva</em></h2>
+
+    <div class="sport-grid reveal">
+      <div class="sport-card">
+        <div class="sport-icon">🚶</div>
+        <h3>Senderismo y marcha</h3>
+        <p>Salidas por el entorno natural del País Vasco. Rutas de montaña, caminos y paseos que combinan ejercicio con paisaje.</p>
+      </div>
+      <div class="sport-card">
+        <div class="sport-icon">🏊</div>
+        <h3>Natación</h3>
+        <p>Sesiones regulares en piscina. Un ejercicio completo que trabaja todo el cuerpo y ayuda a la recuperación.</p>
+      </div>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat-box">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Deportes activos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">⬆️</div>
+        <div class="stat-label">Progreso constante</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">🌿</div>
+        <div class="stat-label">Al aire libre</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTUDIOS -->
+  <section id="estudios">
+    <p class="section-label reveal">Formación</p>
+    <div class="section-divider reveal"></div>
+    <h2 class="section-title reveal">Mi progreso en <em>estudios</em></h2>
+
+    <div class="progress-list reveal">
+
+      <div class="progress-item">
+        <div class="progress-header">
+          <div class="progress-info">
+            <h3>Euskara — Nivel B1</h3>
+            <span>Idioma · Escuela Oficial</span>
+          </div>
+          <span class="badge badge-active">En curso</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 70%"></div>
+        </div>
+        <div class="progress-pct">70% — preparando examen</div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-header">
+          <div class="progress-info">
+            <h3>Curso / Formación 2</h3>
+            <span>Añade aquí tu segunda formación</span>
+          </div>
+          <span class="badge badge-done">Completado</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 100%"></div>
+        </div>
+        <div class="progress-pct">100% — ¡conseguido!</div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-header">
+          <div class="progress-info">
+            <h3>Próximo objetivo</h3>
+            <span>Lo que viene a continuación</span>
+          </div>
+          <span class="badge badge-next">Próximamente</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="progress-pct">Pendiente de empezar</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre">
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <h2>Un poco sobre mí</h2>
+        <p>Soy Teo, vivo en el País Vasco y compagino el trabajo con el deporte y la formación continua. Creo que moverse y aprender son dos de las mejores inversiones de tiempo que existen.</p>
+        <p>Esta web es mi espacio para registrar el progreso y compartir el camino.</p>
+        <div class="tag-list">
+          <span class="tag">🏊 Piscina</span>
+          <span class="tag">🚶 Andar</span>
+          <span class="tag">📚 Euskara</span>
+          <span class="tag">🌿 Naturaleza</span>
+          <span class="tag">🎯 Metas</span>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-quote">
+          "El progreso, no la perfección."
+          <cite>— Filosofía personal</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Teo · Hecho con ganas · 2025</p>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Animate progress bars when visible
+    const bars = document.querySelectorAll('.progress-bar');
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const target = e.target.style.width;
+          e.target.style.width = '0%';
+          setTimeout(() => { e.target.style.width = target; }, 300);
+          barObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    bars.forEach(b => barObserver.observe(b));
+  </script>
+</body>
+</html>
